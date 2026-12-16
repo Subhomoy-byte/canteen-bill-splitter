@@ -6,15 +6,16 @@ import {
 
 const STORAGE_KEY = "canteen-split-session-v1";
 
+/* Multi-shade Green + Gold friend dot palette */
 const AVATAR_COLORS = [
-  "#c2410c",
-  "#0f766e",
-  "#1d4ed8",
-  "#9333ea",
-  "#b45309",
-  "#be123c",
+  "#0f5132",
+  "#84cc16",
+  "#d4af37",
   "#15803d",
-  "#4338ca",
+  "#0d9488",
+  "#ca8a04",
+  "#22c55e",
+  "#115e59",
 ];
 
 function uid(prefix = "id") {
@@ -103,12 +104,12 @@ function loadSession() {
 
 let state = loadSession();
 let newItemAssigneeIds = new Set(state.participants.map((p) => p.id));
-let showRawReceipt = false;
+let receiptView = "thermal"; // 'thermal' | 'cards' | 'raw'
 
 // DOM references
 const sessionTitleInput = document.getElementById("session-title");
-const currencySelect = document.getElementById("currency-select");
 const sessionStatsPill = document.getElementById("session-stats-pill");
+const currencyTabsEl = document.getElementById("currency-tabs");
 
 const friendForm = document.getElementById("friend-form");
 const friendNameInput = document.getElementById("friend-name-input");
@@ -125,20 +126,23 @@ const unassignedAlert = document.getElementById("unassigned-alert");
 const unassignedAlertText = document.getElementById("unassigned-alert-text");
 
 const taxValueInput = document.getElementById("tax-value-input");
-const taxModePercentBtn = document.getElementById("tax-mode-percent");
-const taxModeFlatBtn = document.getElementById("tax-mode-flat");
+const taxModeTabsEl = document.getElementById("tax-mode-tabs");
 const extraChargesInput = document.getElementById("extra-charges-input");
 const evenSplitSummary = document.getElementById("even-split-summary");
 
+const receiptViewTabsEl = document.getElementById("receipt-view-tabs");
+const thermalPaperWrap = document.getElementById("thermal-paper-wrap");
 const receiptVisualEl = document.getElementById("receipt-visual");
 const receiptRawEl = document.getElementById("receipt-raw");
+const personCardsViewEl = document.getElementById("person-cards-view");
+
 const copyReceiptBtn = document.getElementById("copy-receipt-btn");
 const copyBtnLabel = document.getElementById("copy-btn-label");
 const downloadTxtBtn = document.getElementById("download-txt-btn");
 const printReceiptBtn = document.getElementById("print-receipt-btn");
-const toggleRawBtn = document.getElementById("toggle-raw-btn");
 const loadSampleBtn = document.getElementById("load-sample-btn");
 const resetBtn = document.getElementById("reset-btn");
+const goldScrollBar = document.getElementById("gold-scroll-bar");
 
 function saveSession() {
   try {
@@ -159,6 +163,92 @@ function escapeHtml(str) {
 
 function getParticipantColor(index) {
   return AVATAR_COLORS[index % AVATAR_COLORS.length];
+}
+
+/**
+ * Position the Apple-style frosted glass glider pill directly behind the active tab.
+ */
+function positionGlider(container) {
+  if (!container) return;
+  const glider = container.querySelector(".glass-glider");
+  const activeTab = container.querySelector(".glass-tab.active");
+  if (!glider || !activeTab) return;
+
+  const containerRect = container.getBoundingClientRect();
+  const tabRect = activeTab.getBoundingClientRect();
+  if (tabRect.width === 0) return;
+
+  const offsetX = tabRect.left - containerRect.left;
+  glider.style.width = `${tabRect.width}px`;
+  glider.style.transform = `translateX(${offsetX}px)`;
+  glider.style.opacity = "1";
+}
+
+function syncAllGliders() {
+  positionGlider(currencyTabsEl);
+  positionGlider(taxModeTabsEl);
+  positionGlider(receiptViewTabsEl);
+}
+
+/**
+ * Scroll-linked golden progress bar + IntersectionObserver reveal animations.
+ */
+function initScrollAnimations() {
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const updateScrollProgress = () => {
+    const docEl = document.documentElement;
+    const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    if (goldScrollBar) {
+      goldScrollBar.style.transform = `scaleX(${ratio})`;
+    }
+  };
+
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateScrollProgress();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+  updateScrollProgress();
+
+  if (prefersReduced || typeof IntersectionObserver === "undefined") {
+    return;
+  }
+
+  const revealTargets = document.querySelectorAll("[data-reveal]");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("reveal-pending");
+          entry.target.classList.add("reveal-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+  );
+
+  revealTargets.forEach((el, idx) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      el.classList.add("reveal-visible");
+    } else {
+      el.style.transitionDelay = `${Math.min(idx * 45, 160)}ms`;
+      el.classList.add("reveal-pending");
+      observer.observe(el);
+    }
+  });
 }
 
 function renderFriends() {
@@ -200,12 +290,12 @@ function renderNewItemAssignees() {
 
   const allSelected = state.participants.every((p) => newItemAssigneeIds.has(p.id));
   const pills = [
-    `<button type="button" class="assignee-pill pill-all ${allSelected ? "selected" : ""}" data-new-assign-all="1">Everyone</button>`,
+    `<button type="button" class="assignee-pill pill-all ${allSelected ? "selected" : ""}" data-new-assign-all="1"><span class="pill-surface">Everyone</span></button>`,
     ...state.participants.map((p) => {
       const selected = newItemAssigneeIds.has(p.id);
       return `<button type="button" class="assignee-pill ${selected ? "selected" : ""}" data-new-assign="${escapeHtml(
         p.id
-      )}">${escapeHtml(p.name)}</button>`;
+      )}"><span class="pill-surface">${escapeHtml(p.name)}</span></button>`;
     }),
   ];
   newItemAssigneesEl.innerHTML = pills.join("");
@@ -243,7 +333,7 @@ function renderItems(summary) {
                 class="assignee-pill pill-all ${allAssigned ? "selected" : ""}"
                 data-item-all="${escapeHtml(item.id)}"
               >
-                All
+                <span class="pill-surface">All</span>
               </button>
               ${state.participants
                 .map((p) => {
@@ -255,7 +345,7 @@ function renderItems(summary) {
                       data-item-id="${escapeHtml(item.id)}"
                       data-person-id="${escapeHtml(p.id)}"
                     >
-                      ${escapeHtml(p.name)}
+                      <span class="pill-surface">${escapeHtml(p.name)}</span>
                     </button>
                   `;
                 })
@@ -296,6 +386,53 @@ function renderItems(summary) {
             <span class="share-badge">${escapeHtml(shareNote)}</span>
           </div>
         </li>
+      `;
+    })
+    .join("");
+}
+
+function renderPersonCards(summary) {
+  if (summary.perPerson.length === 0) {
+    personCardsViewEl.innerHTML = `<div class="person-card"><p class="empty-state">Add friends to see individual settlement cards.</p></div>`;
+    return;
+  }
+
+  personCardsViewEl.innerHTML = summary.perPerson
+    .map((person, idx) => {
+      const color = getParticipantColor(idx);
+      const itemLines = person.items
+        .map((it) => {
+          const splitTag = it.sharedWithCount > 1 ? ` (1/${it.sharedWithCount})` : "";
+          return `<li><span>${escapeHtml(it.name)}${splitTag}</span><strong>${formatMoney(it.shareCents, summary.currency)}</strong></li>`;
+        })
+        .join("");
+
+      const evenExtras = person.taxShareCents + person.extraShareCents;
+      const extrasLine =
+        evenExtras > 0
+          ? `<li><span>Tax &amp; Extra Charges (even split)</span><strong>${formatMoney(evenExtras, summary.currency)}</strong></li>`
+          : "";
+
+      const emptyLine =
+        person.items.length === 0 && evenExtras === 0
+          ? `<li><span>No dishes assigned yet</span><strong>${formatMoney(0, summary.currency)}</strong></li>`
+          : "";
+
+      return `
+        <div class="person-card">
+          <div class="person-card-head">
+            <span class="person-card-identity">
+              <span class="friend-dot" style="background:${color}"></span>
+              <span>${escapeHtml(person.name)}</span>
+            </span>
+            <span class="person-card-total">${formatMoney(person.totalCents, summary.currency)}</span>
+          </div>
+          <ul class="person-card-items">
+            ${itemLines}
+            ${extrasLine}
+            ${emptyLine}
+          </ul>
+        </div>
       `;
     })
     .join("");
@@ -420,33 +557,82 @@ function renderReceipt(summary) {
 
     <div class="rcpt-footer">
       <div>THANK YOU FOR HANGING OUT!</div>
-      <div class="rcpt-barcode" aria-hidden="true"></div>
+      <svg class="rcpt-barcode-svg" viewBox="0 0 120 20" fill="currentColor" aria-hidden="true">
+        <rect x="2" y="0" width="2" height="20" />
+        <rect x="6" y="0" width="1" height="20" />
+        <rect x="9" y="0" width="3" height="20" />
+        <rect x="15" y="0" width="1" height="20" />
+        <rect x="18" y="0" width="2" height="20" />
+        <rect x="23" y="0" width="4" height="20" />
+        <rect x="29" y="0" width="1" height="20" />
+        <rect x="33" y="0" width="2" height="20" />
+        <rect x="38" y="0" width="1" height="20" />
+        <rect x="42" y="0" width="3" height="20" />
+        <rect x="47" y="0" width="2" height="20" />
+        <rect x="52" y="0" width="1" height="20" />
+        <rect x="56" y="0" width="4" height="20" />
+        <rect x="63" y="0" width="2" height="20" />
+        <rect x="67" y="0" width="1" height="20" />
+        <rect x="71" y="0" width="3" height="20" />
+        <rect x="77" y="0" width="1" height="20" />
+        <rect x="81" y="0" width="2" height="20" />
+        <rect x="86" y="0" width="3" height="20" />
+        <rect x="92" y="0" width="1" height="20" />
+        <rect x="96" y="0" width="2" height="20" />
+        <rect x="101" y="0" width="4" height="20" />
+        <rect x="108" y="0" width="1" height="20" />
+        <rect x="112" y="0" width="2" height="20" />
+        <rect x="116" y="0" width="2" height="20" />
+      </svg>
     </div>
   `;
 
   receiptRawEl.textContent = formatReceiptText(summary, nowStr);
-  receiptVisualEl.classList.toggle("hidden", showRawReceipt);
-  receiptRawEl.classList.toggle("hidden", !showRawReceipt);
-  toggleRawBtn.textContent = showRawReceipt ? "Styled receipt" : "Raw text";
+  renderPersonCards(summary);
+
+  const isCards = receiptView === "cards";
+  const isRaw = receiptView === "raw";
+
+  thermalPaperWrap.classList.toggle("hidden", isCards);
+  personCardsViewEl.classList.toggle("hidden", !isCards);
+  receiptVisualEl.classList.toggle("hidden", isRaw);
+  receiptRawEl.classList.toggle("hidden", !isRaw);
+}
+
+function renderGlassTabsState() {
+  currencyTabsEl.querySelectorAll(".glass-tab").forEach((btn) => {
+    const active = btn.getAttribute("data-currency") === state.currency;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+
+  taxModeTabsEl.querySelectorAll(".glass-tab").forEach((btn) => {
+    const active = btn.getAttribute("data-mode") === state.taxMode;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+
+  receiptViewTabsEl.querySelectorAll(".glass-tab").forEach((btn) => {
+    const active = btn.getAttribute("data-view") === receiptView;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+
+  requestAnimationFrame(syncAllGliders);
 }
 
 function render() {
   const summary = calculateBill(state);
 
-  // Sync top/form controls without clobbering focused inputs
   if (document.activeElement !== sessionTitleInput) {
     sessionTitleInput.value = state.title;
   }
-  currencySelect.value = state.currency;
   if (document.activeElement !== taxValueInput) {
     taxValueInput.value = state.taxValue;
   }
   if (document.activeElement !== extraChargesInput) {
     extraChargesInput.value = state.extraCharges;
   }
-
-  taxModePercentBtn.classList.toggle("active", state.taxMode === "percent");
-  taxModeFlatBtn.classList.toggle("active", state.taxMode === "flat");
 
   sessionStatsPill.textContent = `${state.participants.length} ${
     state.participants.length === 1 ? "friend" : "friends"
@@ -481,6 +667,7 @@ function render() {
   renderNewItemAssignees();
   renderItems(summary);
   renderReceipt(summary);
+  renderGlassTabsState();
   saveSession();
 }
 
@@ -490,8 +677,24 @@ sessionTitleInput.addEventListener("input", (e) => {
   render();
 });
 
-currencySelect.addEventListener("change", (e) => {
-  state.currency = e.target.value;
+currencyTabsEl.addEventListener("click", (e) => {
+  const tab = e.target.closest("[data-currency]");
+  if (!tab) return;
+  state.currency = tab.getAttribute("data-currency");
+  render();
+});
+
+taxModeTabsEl.addEventListener("click", (e) => {
+  const tab = e.target.closest("[data-mode]");
+  if (!tab) return;
+  state.taxMode = tab.getAttribute("data-mode");
+  render();
+});
+
+receiptViewTabsEl.addEventListener("click", (e) => {
+  const tab = e.target.closest("[data-view]");
+  if (!tab) return;
+  receiptView = tab.getAttribute("data-view");
   render();
 });
 
@@ -641,16 +844,6 @@ splitAllItemsBtn.addEventListener("click", () => {
   render();
 });
 
-taxModePercentBtn.addEventListener("click", () => {
-  state.taxMode = "percent";
-  render();
-});
-
-taxModeFlatBtn.addEventListener("click", () => {
-  state.taxMode = "flat";
-  render();
-});
-
 taxValueInput.addEventListener("input", (e) => {
   state.taxValue = Math.max(0, Number(e.target.value) || 0);
   render();
@@ -658,11 +851,6 @@ taxValueInput.addEventListener("input", (e) => {
 
 extraChargesInput.addEventListener("input", (e) => {
   state.extraCharges = Math.max(0, Number(e.target.value) || 0);
-  render();
-});
-
-toggleRawBtn.addEventListener("click", () => {
-  showRawReceipt = !showRawReceipt;
   render();
 });
 
@@ -678,8 +866,7 @@ copyReceiptBtn.addEventListener("click", async () => {
       copyBtnLabel.textContent = "Copy Receipt";
     }, 1800);
   } catch {
-    // Fallback: reveal raw text view so user can copy manually
-    showRawReceipt = true;
+    receiptView = "raw";
     render();
     copyBtnLabel.textContent = "Select & Copy";
     setTimeout(() => {
@@ -694,7 +881,8 @@ downloadTxtBtn.addEventListener("click", () => {
   const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-  const slug = summary.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "receipt";
+  const slug =
+    summary.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "receipt";
   link.href = url;
   link.download = `${slug}-receipt.txt`;
   document.body.appendChild(link);
@@ -704,6 +892,10 @@ downloadTxtBtn.addEventListener("click", () => {
 });
 
 printReceiptBtn.addEventListener("click", () => {
+  if (receiptView === "cards") {
+    receiptView = "thermal";
+    render();
+  }
   window.print();
 });
 
@@ -719,5 +911,11 @@ resetBtn.addEventListener("click", () => {
   render();
 });
 
-// Initial render
+window.addEventListener("resize", syncAllGliders);
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(syncAllGliders);
+}
+
+// Initial render + scroll setup
 render();
+initScrollAnimations();
