@@ -3,488 +3,309 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CanteenSplit — Hangout Bill Splitter</title>
+    <title>CanteenSplit — Generated-Light Bill Splitter</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=JetBrains+Mono:wght@300&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./landing.css" />
   </head>
   <body>
-    <div class="ambient-canopy no-print" aria-hidden="true"></div>
+    <!-- Full-Screen Intro Stage -->
+    <div id="intro-stage" class="intro-stage" aria-hidden="true">
+      <p id="intro-word" class="intro-word">split even.</p>
+    </div>
 
-    <header class="topbar no-print">
-      <div class="topbar-inner">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 3h16v18l-2-1.5L16 21l-2-1.5L12 21l-2-1.5L8 21l-2-1.5L4 21V3z" />
-              <path d="M8 8h8" />
-              <path d="M8 12h8" />
-              <path d="M8 16h4" />
-            </svg>
-          </span>
-          <div>
-            <span class="brand-name">CanteenSplit</span>
-            <p class="brand-subtitle">Hangout &amp; canteen bill splitter</p>
-          </div>
-        </div>
+    <!-- Fixed Translucent Nav -->
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a href="#top" class="wordmark" aria-label="CanteenSplit home">
+          <span>canteen</span><span class="wordmark-accent">split</span>
+        </a>
 
-        <div class="topbar-actions">
-          <!-- Apple-style Frosted Glass Page Jump Tabs -->
-          <div class="glass-tabs glass-tabs-dark glass-tabs-compact" id="nav-section-tabs" role="tablist" aria-label="Page section">
-            <span class="glass-glider" aria-hidden="true"></span>
-            <button type="button" class="glass-tab active" role="tab" aria-selected="true" data-nav="hero">
-              <span class="glass-tab-label">Overview</span>
-            </button>
-            <button type="button" class="glass-tab" role="tab" aria-selected="false" data-nav="demo">
-              <span class="glass-tab-label">Live Demo</span>
-            </button>
-          </div>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#band-engine" class="nav-link">01 Engine</a>
+          <a href="#band-spectrum" class="nav-link">02 Allocation</a>
+          <a href="#band-stats" class="nav-link">03 Precision</a>
+          <a href="#band-faq" class="nav-link">04 FAQ</a>
+        </nav>
 
-          <!-- Apple-style Frosted Glass Currency Switcher -->
-          <div class="glass-tabs glass-tabs-dark glass-tabs-compact" id="currency-tabs" role="tablist" aria-label="Currency selector">
-            <span class="glass-glider" aria-hidden="true"></span>
-            <button type="button" class="glass-tab active" role="tab" aria-selected="true" data-currency="INR">
-              <span class="glass-tab-label">₹ INR</span>
-            </button>
-            <button type="button" class="glass-tab" role="tab" aria-selected="false" data-currency="USD">
-              <span class="glass-tab-label">$ USD</span>
-            </button>
-            <button type="button" class="glass-tab" role="tab" aria-selected="false" data-currency="EUR">
-              <span class="glass-tab-label">€ EUR</span>
-            </button>
-            <button type="button" class="glass-tab" role="tab" aria-selected="false" data-currency="GBP">
-              <span class="glass-tab-label">£ GBP</span>
-            </button>
-          </div>
-
-          <button type="button" id="load-sample-btn" class="btn btn-glass-dark">
-            <span class="btn-surface">
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3v12" />
-                <path d="m7 10 5 5 5-5" />
-                <path d="M5 21h14" />
-              </svg>
-              <span>Load Sample</span>
-            </span>
-          </button>
-
-          <button type="button" id="reset-btn" class="btn btn-glass-dark-subtle">
-            <span class="btn-surface">
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                <path d="M3 3v5h5" />
-              </svg>
-              <span>Reset</span>
-            </span>
-          </button>
-        </div>
-      </div>
-      <!-- Golden scroll progress hairline -->
-      <div class="gold-scroll-track" aria-hidden="true">
-        <div id="gold-scroll-bar" class="gold-scroll-bar"></div>
+        <a href="./demo.html" class="nav-cta">Open Demo</a>
       </div>
     </header>
 
-    <!-- Hero Showcase with Perspective CardSwap Stack -->
-    <section id="hero-showcase" class="hero-showcase no-print" aria-label="CanteenSplit Overview">
-      <div class="hero-grid">
-        <div class="hero-copy reveal-on-scroll" data-reveal>
-          <h1 class="hero-title">Split every chai, snack platter, and GST down to the last paisa.</h1>
-          <p class="hero-lead">
-            Built for chaotic college canteens and late-night hangouts. Add your squad in one line,
-            assign shared or solo dishes in a tap, distribute taxes and packaging evenly, and copy a
-            crisp thermal receipt straight to your group chat.
-          </p>
+    <main id="top">
+      <!-- Full-Viewport Shader Ribbon Hero -->
+      <section class="hero" aria-label="Introduction">
+        <canvas id="hero-shader" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-veil" aria-hidden="true"></div>
 
-          <ul class="hero-highlights">
-            <li class="hero-highlight-item">
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
-              <span>Batch-add friends with commas &amp; toggle shared plates in 1 click</span>
-            </li>
-            <li class="hero-highlight-item">
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="5" x2="5" y2="19" />
-                <circle cx="6.5" cy="6.5" r="2.5" />
-                <circle cx="17.5" cy="17.5" r="2.5" />
-              </svg>
-              <span>Exact integer-cent math splits GST &amp; extra fees with zero rounding drift</span>
-            </li>
-            <li class="hero-highlight-item">
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 3h16v18l-2-1.5L16 21l-2-1.5L12 21l-2-1.5L8 21l-2-1.5L4 21V3z" />
-                <path d="M8 8h8" />
-                <path d="M8 12h6" />
-              </svg>
-              <span>Copyable thermal receipt card, raw WhatsApp text, .TXT export &amp; print view</span>
-            </li>
-          </ul>
-
-          <div class="hero-cta-row">
-            <a href="#demo-workspace" id="view-demo-btn" class="btn btn-gold btn-hero">
-              <span class="btn-surface">
-                <span>View Demo</span>
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19" />
-                  <polyline points="19 12 12 19 5 12" />
-                </svg>
-              </span>
-            </a>
-
-            <button type="button" id="hero-replay-btn" class="btn btn-glass">
-              <span class="btn-surface">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="5 3 19 12 5 21 5 3" />
-                </svg>
-                <span>Replay Stack</span>
-              </span>
-            </button>
-
-            <button type="button" id="hero-next-card-btn" class="btn btn-glass">
-              <span class="btn-surface">
-                <span>Next Card</span>
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Perspective CardSwap Stage -->
-        <div class="hero-stage-col reveal-on-scroll" data-reveal>
-          <div id="hero-card-swap" class="card-swap-root" aria-label="Interactive feature stack">
-            <div class="card-swap-stage">
-              <article class="swap-card swap-card-emerald" data-card-index="0">
-                <div class="swap-card-top">
-                  <span class="swap-card-tag">01 · Hangout Squad</span>
-                  <svg class="swap-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M19 8v6" />
-                    <path d="M22 11h-6" />
-                  </svg>
-                </div>
-                <div class="swap-card-rule" aria-hidden="true"></div>
-                <h2>Add Friends Instantly</h2>
-                <p>Type comma-separated names like <code>Aarav, Priya, Kabir, Meera</code> and track everyone in one live session.</p>
-                <div class="swap-card-preview">
-                  <span>Aarav · ₹186.25</span>
-                  <span>Priya · ₹128.75</span>
-                </div>
-              </article>
-
-              <article class="swap-card swap-card-pine" data-card-index="1">
-                <div class="swap-card-top">
-                  <span class="swap-card-tag">02 · Shared &amp; Solo</span>
-                  <svg class="swap-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2v20" />
-                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                  </svg>
-                </div>
-                <div class="swap-card-rule" aria-hidden="true"></div>
-                <h2>Tap-to-Split Dishes</h2>
-                <p>Split Peri Peri Fries four ways while keeping Paneer Tikka Roll strictly on Aarav’s tab—no awkward math.</p>
-                <div class="swap-card-preview">
-                  <span>Peri Peri Fries · 1/4 each</span>
-                  <span>₹30.00 / friend</span>
-                </div>
-              </article>
-
-              <article class="swap-card swap-card-jade" data-card-index="2">
-                <div class="swap-card-top">
-                  <span class="swap-card-tag">03 · Even Extras</span>
-                  <svg class="swap-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="19" y1="5" x2="5" y2="19" />
-                    <circle cx="6.5" cy="6.5" r="2.5" />
-                    <circle cx="17.5" cy="17.5" r="2.5" />
-                  </svg>
-                </div>
-                <div class="swap-card-rule" aria-hidden="true"></div>
-                <h2>Zero-Drift Taxes &amp; Fees</h2>
-                <p>Toggle <code>%</code> GST or flat tax plus packaging charges—evenly distributed to the exact cent.</p>
-                <div class="swap-card-preview">
-                  <span>5% GST + ₹20 Pack</span>
-                  <span>₹9.63 / person</span>
-                </div>
-              </article>
-
-              <article class="swap-card swap-card-forest" data-card-index="3">
-                <div class="swap-card-top">
-                  <span class="swap-card-tag">04 · Thermal Receipt</span>
-                  <svg class="swap-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 3h16v18l-2-1.5L16 21l-2-1.5L12 21l-2-1.5L8 21l-2-1.5L4 21V3z" />
-                    <path d="M8 8h8" />
-                    <path d="M8 12h6" />
-                  </svg>
-                </div>
-                <div class="swap-card-rule" aria-hidden="true"></div>
-                <h2>Copyable Thermal Card</h2>
-                <p>Inspect styled paper, per-friend cards, or raw monospace text—ready to paste, download, or print.</p>
-                <div class="swap-card-preview">
-                  <span>GRAND TOTAL</span>
-                  <span>₹528.50</span>
-                </div>
-              </article>
-            </div>
-            <p class="swap-hint">Hover to pause · Click any card to cycle</p>
-          </div>
-        </div>
-      </div>
-      <div class="hero-divider-gold" aria-hidden="true"></div>
-    </section>
-
-    <main id="demo-workspace" class="workspace">
-      <!-- Left Column: Interactive Bill Builder -->
-      <section class="builder-column no-print" aria-label="Bill Builder">
-        <!-- Session Title -->
-        <div class="panel reveal-on-scroll" data-reveal>
-          <div class="panel-head">
-            <h2>Hangout Session</h2>
-            <span class="meta-pill" id="session-stats-pill">0 friends · 0 items</span>
-          </div>
-          <div class="gold-rule" aria-hidden="true"></div>
-          <div class="field-group">
-            <label for="session-title">Bill / Canteen Name</label>
-            <input
-              id="session-title"
-              type="text"
-              maxlength="48"
-              placeholder="e.g. Evening Canteen — Chai &amp; Samosa"
-            />
-          </div>
-        </div>
-
-        <!-- Friends / Participants -->
-        <div class="panel reveal-on-scroll" data-reveal>
-          <div class="panel-head">
-            <h2>Friends in This Bill</h2>
-            <span class="hint-text">Separate multiple names with commas</span>
-          </div>
-          <div class="gold-rule" aria-hidden="true"></div>
-
-          <form id="friend-form" class="inline-form">
-            <label class="sr-only" for="friend-name-input">Friend name</label>
-            <input
-              id="friend-name-input"
-              type="text"
-              placeholder="Add friend (e.g. Aarav, Priya, Kabir)"
-              autocomplete="off"
-            />
-            <button type="submit" class="btn btn-primary">
-              <span class="btn-surface">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M19 8v6" />
-                  <path d="M22 11h-6" />
-                </svg>
-                <span>Add</span>
-              </span>
-            </button>
-          </form>
-
-          <div id="friends-list" class="friends-chip-grid" aria-live="polite"></div>
-        </div>
-
-        <!-- Dishes & Shared Snacks -->
-        <div class="panel reveal-on-scroll" data-reveal>
-          <div class="panel-head">
-            <h2>Dishes &amp; Shared Snacks</h2>
-            <button type="button" id="split-all-items-btn" class="link-btn">
-              Assign all items to everyone
-            </button>
-          </div>
-          <div class="gold-rule" aria-hidden="true"></div>
-
-          <form id="item-form" class="item-add-form">
-            <div class="item-inputs-row">
-              <div class="field-group grow">
-                <label for="item-name-input">Dish / Snack</label>
-                <input
-                  id="item-name-input"
-                  type="text"
-                  placeholder="e.g. Masala Chai, Paneer Roll, Fries"
-                  autocomplete="off"
-                  required
-                />
-              </div>
-              <div class="field-group price-col">
-                <label for="item-price-input">Unit Price</label>
-                <input
-                  id="item-price-input"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  placeholder="0.00"
-                  required
-                />
-              </div>
-              <div class="field-group qty-col">
-                <label for="item-qty-input">Qty</label>
-                <input
-                  id="item-qty-input"
-                  type="number"
-                  min="1"
-                  step="1"
-                  value="1"
-                  required
-                />
-              </div>
-            </div>
-
-            <div class="new-item-assignees-row">
-              <span class="field-mini-label">Split between:</span>
-              <div id="new-item-assignees" class="assignee-pill-row"></div>
-              <button type="submit" class="btn btn-primary add-dish-btn">
-                <span class="btn-surface">
-                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 5v14" />
-                    <path d="M5 12h14" />
-                  </svg>
-                  <span>Add Dish</span>
-                </span>
-              </button>
-            </div>
-          </form>
-
-          <div id="unassigned-alert" class="alert-banner hidden" role="status">
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-              <line x1="12" y1="9" x2="12" y2="13" />
-              <line x1="12" y1="17" x2="12.01" y2="17" />
-            </svg>
-            <span id="unassigned-alert-text"></span>
+        <div class="container hero-content">
+          <div class="hero-meta">
+            <span>CANTEENSPLIT // LEDGER ENGINE V1.0</span>
+            <span>INTEGER-CENT PRECISION</span>
+            <span>NO SIGNUP · ZERO DRIFT</span>
           </div>
 
-          <ul id="items-list" class="items-list" aria-live="polite"></ul>
-        </div>
+          <h1 id="hero-headline" class="hero-headline" aria-label="Split even.">
+            Split even.
+          </h1>
 
-        <!-- Taxes & Extra Charges (Split Evenly) -->
-        <div class="panel reveal-on-scroll" data-reveal>
-          <div class="panel-head">
-            <h2>Taxes &amp; Extra Charges</h2>
-            <span class="hint-text">Split evenly across all friends</span>
-          </div>
-          <div class="gold-rule" aria-hidden="true"></div>
-
-          <div class="charges-grid">
-            <div class="field-group">
-              <div class="label-with-toggle">
-                <label for="tax-value-input">Tax (GST / VAT)</label>
-                <!-- Apple-style Frosted Glass Tabs for Tax Mode -->
-                <div class="glass-tabs glass-tabs-mini" id="tax-mode-tabs" role="tablist" aria-label="Tax calculation mode">
-                  <span class="glass-glider" aria-hidden="true"></span>
-                  <button type="button" id="tax-mode-percent" class="glass-tab active" role="tab" aria-selected="true" data-mode="percent">
-                    <span class="glass-tab-label">%</span>
-                  </button>
-                  <button type="button" id="tax-mode-flat" class="glass-tab" role="tab" aria-selected="false" data-mode="flat">
-                    <span class="glass-tab-label">Flat</span>
-                  </button>
-                </div>
-              </div>
-              <input
-                id="tax-value-input"
-                type="number"
-                min="0"
-                step="0.01"
-                value="5"
-                placeholder="0"
-              />
-            </div>
-
-            <div class="field-group">
-              <label for="extra-charges-input">Extra Charges (Packaging / Service / Tip)</label>
-              <input
-                id="extra-charges-input"
-                type="number"
-                min="0"
-                step="0.01"
-                value="0"
-                placeholder="0.00"
-              />
+          <div class="hero-lower">
+            <p class="hero-desc">
+              Add every friend in one line, assign shared snacks or solo dishes, split GST and
+              extra charges evenly, and copy a thermal receipt straight to your hangout chat.
+            </p>
+            <div class="hero-actions">
+              <a href="./demo.html" class="btn btn-indigo">Open Bill Splitter</a>
+              <a href="#band-engine" class="btn btn-outline">Inspect Engine</a>
             </div>
           </div>
-
-          <p id="even-split-summary" class="even-split-note"></p>
         </div>
       </section>
 
-      <!-- Right Column: Receipt & Split Views -->
-      <aside class="receipt-column reveal-on-scroll" data-reveal aria-label="Thermal Receipt Summary">
-        <div class="receipt-toolbar no-print">
-          <!-- Apple-style Frosted Glass View Switcher -->
-          <div class="glass-tabs" id="receipt-view-tabs" role="tablist" aria-label="Summary view mode">
-            <span class="glass-glider" aria-hidden="true"></span>
-            <button type="button" class="glass-tab active" role="tab" aria-selected="true" data-view="thermal">
-              <span class="glass-tab-label">Receipt</span>
-            </button>
-            <button type="button" class="glass-tab" role="tab" aria-selected="false" data-view="cards">
-              <span class="glass-tab-label">Friends</span>
-            </button>
-            <button type="button" class="glass-tab" role="tab" aria-selected="false" data-view="raw">
-              <span class="glass-tab-label">Raw Text</span>
-            </button>
+      <!-- Band 01: Four-Track Engine Grid -->
+      <section id="band-engine" class="band">
+        <div class="container">
+          <div class="band-eyebrow reveal">
+            <span>01 · ENGINE</span>
+            <span class="eyebrow-rule" aria-hidden="true"></span>
           </div>
 
-          <div class="receipt-toolbar-actions">
-            <button type="button" id="copy-receipt-btn" class="btn btn-gold">
-              <span class="btn-surface">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-                <span id="copy-btn-label">Copy Receipt</span>
-              </span>
-            </button>
+          <div class="band-head reveal">
+            <h2 class="band-title">Four primitives for chaotic group tabs.</h2>
+            <p class="band-lede">
+              Every dish, shared platter, tax rate, and packaging fee resolves in minor currency
+              units so per-person shares always reconcile to the exact cent.
+            </p>
+          </div>
 
-            <button type="button" id="download-txt-btn" class="btn btn-glass" title="Download as .txt">
-              <span class="btn-surface">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span>.TXT</span>
-              </span>
-            </button>
+          <div class="engine-grid reveal">
+            <article class="engine-tile">
+              <canvas id="tile-canvas-1" class="tile-canvas" aria-hidden="true"></canvas>
+              <div class="tile-meta">
+                <span class="tile-index">01</span>
+              </div>
+              <h3 class="tile-title">Squad Roster</h3>
+              <p class="tile-desc">
+                Add one friend or paste a comma-separated group in seconds. Removing a diner
+                cleans every linked dish automatically.
+              </p>
+            </article>
 
-            <button type="button" id="print-receipt-btn" class="btn btn-glass" title="Print receipt">
-              <span class="btn-surface">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 6 2 18 2 18 9" />
-                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-                  <rect x="6" y="14" width="12" height="8" />
-                </svg>
-                <span>Print</span>
-              </span>
-            </button>
+            <article class="engine-tile">
+              <canvas id="tile-canvas-2" class="tile-canvas" aria-hidden="true"></canvas>
+              <div class="tile-meta">
+                <span class="tile-index">02</span>
+              </div>
+              <h3 class="tile-title">Shared &amp; Solo Dishes</h3>
+              <p class="tile-desc">
+                Assign shared fries to four friends and keep solo rolls on one tab. Toggle
+                any participant with a single tap.
+              </p>
+            </article>
+
+            <article class="engine-tile">
+              <canvas id="tile-canvas-3" class="tile-canvas" aria-hidden="true"></canvas>
+              <div class="tile-meta">
+                <span class="tile-index">03</span>
+              </div>
+              <h3 class="tile-title">Even Tax &amp; Fees</h3>
+              <p class="tile-desc">
+                Switch between percentage GST and flat tax plus packaging charges. Remainders
+                distribute deterministically with zero drift.
+              </p>
+            </article>
+
+            <article class="engine-tile">
+              <canvas id="tile-canvas-4" class="tile-canvas" aria-hidden="true"></canvas>
+              <div class="tile-meta">
+                <span class="tile-index">04</span>
+              </div>
+              <h3 class="tile-title">Thermal Receipt</h3>
+              <p class="tile-desc">
+                Inspect a live thermal summary card, per-friend settlement cards, or raw
+                monospace text ready for clipboard, .txt, or print.
+              </p>
+            </article>
           </div>
         </div>
+      </section>
 
-        <!-- View 1 & 3: Thermal Paper Card -->
-        <div id="thermal-paper-wrap" class="thermal-paper-wrap">
-          <div class="thermal-edge thermal-edge-top" aria-hidden="true"></div>
-          <article id="thermal-receipt" class="thermal-receipt">
-            <div id="receipt-visual"></div>
-            <pre id="receipt-raw" class="receipt-raw hidden" aria-label="Plain text thermal receipt"></pre>
-          </article>
-          <div class="thermal-edge thermal-edge-bottom" aria-hidden="true"></div>
+      <!-- Band 02: Full-Width Spectrum / Allocation Field -->
+      <section id="band-spectrum" class="band band-alt">
+        <div class="container">
+          <div class="band-eyebrow reveal">
+            <span>02 · ALLOCATION FIELD</span>
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="band-head reveal">
+            <h2 class="band-title">Re-assign one slice, leave the rest untouched.</h2>
+            <p class="band-lede">
+              When someone joins late for only chai and fries, isolate that contiguous share
+              band in real time without recalculating the whole table by hand.
+            </p>
+          </div>
+
+          <div class="spectrum-panel reveal">
+            <canvas id="spectrum-canvas" class="spectrum-canvas" aria-hidden="true"></canvas>
+            <div class="spectrum-overlay">
+              <span class="spectrum-caption">
+                CONTIGUOUS SHARE BAND · ISOLATE ONE SUBSET, PRESERVE LEDGER
+              </span>
+              <span id="spectrum-readout" class="spectrum-readout">
+                160 — 440 HZ · ₹142.50 / SHARE
+              </span>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <!-- View 2: Friends Settlement Breakdown -->
-        <div id="person-cards-view" class="person-cards-view hidden" aria-live="polite"></div>
-      </aside>
+      <!-- Band 03: Four-Track Stat Row -->
+      <section id="band-stats" class="band">
+        <div class="container">
+          <div class="band-eyebrow reveal">
+            <span>03 · PRECISION</span>
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="band-head reveal">
+            <h2 class="band-title">Built on integer arithmetic, not approximations.</h2>
+            <p class="band-lede">
+              Every amount converts to integer paise or cents before division, guaranteeing
+              that individual totals always sum to the printed grand total.
+            </p>
+          </div>
+
+          <div class="stats-grid reveal">
+            <div class="stat-cell">
+              <div class="stat-num"><span class="stat-lead">100</span>%</div>
+              <p class="stat-caption">Exact bill conservation across every participant split</p>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-num"><span class="stat-lead">0.0</span>1</div>
+              <p class="stat-caption">Smallest remainder unit handled deterministically</p>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-num"><span class="stat-lead">04</span>x</div>
+              <p class="stat-caption">Currencies and export outputs ready in one click</p>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-num"><span class="stat-lead">00</span>ms</div>
+              <p class="stat-caption">Network round-trips required for instant ledger math</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 04: Borderless FAQ -->
+      <section id="band-faq" class="band band-alt">
+        <div class="container">
+          <div class="band-eyebrow reveal">
+            <span>04 · QUESTIONS</span>
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="band-head reveal">
+            <h2 class="band-title">Questions before you split the table.</h2>
+            <p class="band-lede">
+              Everything runs client-side in your browser with automatic session persistence
+              and zero account walls.
+            </p>
+          </div>
+
+          <div class="faq-list reveal">
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>How does CanteenSplit prevent floating-point rounding discrepancies?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  Every price, tax, and extra charge is converted into integer minor units
+                  (paise or cents) before splitting. Odd remainders are distributed one unit at
+                  a time across assignees, so the sum of individual shares always equals the
+                  exact grand total.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>Can I assign shared snacks to some friends and dishes to one person?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  Yes. Every dish row includes quick toggle pills for each friend plus an All
+                  shortcut. Shared items split evenly among selected friends while solo orders
+                  stay on a single tab.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>How are taxes, GST, and packaging charges split?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  Taxes support both percentage mode and flat amount mode. Both taxes and
+                  extra charges such as packaging, service, or delivery fees are divided evenly
+                  across every participant in the session.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-summary">
+                <span>What formats can I export from the thermal receipt summary?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body">
+                <p>
+                  You can copy the formatted fixed-width receipt directly to your clipboard,
+                  switch to raw plain text or per-person cards, download a .txt file, or print
+                  a clean receipt-only layout.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Centred Close -->
+      <section class="close-band">
+        <div class="container close-inner reveal">
+          <h2 class="close-statement">Settle every table cleanly.</h2>
+          <div class="close-actions">
+            <a href="./demo.html" class="btn btn-indigo">Open Bill Splitter</a>
+            <a
+              href="https://github.com/Subhomoy-byte/canteen-bill-splitter"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <script type="module" src="./src/app.js"></script>
+    <!-- Mono Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>CANTEENSPLIT · HANGOUT BILL SPLITTER</span>
+        <span>GENERATED WEBGL RIBBONS · ZERO BITMAPS</span>
+        <a href="./demo.html" class="footer-link">LAUNCH DEMO →</a>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/landing.js"></script>
   </body>
 </html>
