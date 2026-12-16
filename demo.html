@@ -3,334 +3,250 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CanteenSplit — Live Bill Splitter Demo</title>
+    <title>CanteenSplit — Live Bill Splitter</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=JetBrains+Mono:wght@300&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="ambient-canopy no-print" aria-hidden="true"></div>
+    <!-- Fixed Translucent Nav (matching landing page) -->
+    <header class="site-nav no-print">
+      <div class="nav-inner">
+        <a href="./index.html" class="wordmark" aria-label="CanteenSplit landing page">
+          <span>canteen</span><span class="wordmark-accent">split</span>
+        </a>
 
-    <header class="topbar no-print">
-      <div class="topbar-inner">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 3h16v18l-2-1.5L16 21l-2-1.5L12 21l-2-1.5L8 21l-2-1.5L4 21V3z" />
-              <path d="M8 8h8" />
-              <path d="M8 12h8" />
-              <path d="M8 16h4" />
-            </svg>
-          </span>
-          <div>
-            <h1 class="brand-name">CanteenSplit</h1>
-            <p class="brand-subtitle">Hangout &amp; canteen bill splitter</p>
-          </div>
-        </div>
-
-        <div class="topbar-actions">
-          <a href="./index.html" class="btn btn-glass-dark-subtle">
-            <span class="btn-surface">
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12" />
-                <polyline points="12 19 5 12 12 5" />
-              </svg>
-              <span>Landing Page</span>
-            </span>
-          </a>
-
-          <!-- Apple-style Frosted Glass Currency Switcher -->
-          <div class="glass-tabs glass-tabs-dark glass-tabs-compact" id="currency-tabs" role="tablist" aria-label="Currency selector">
-            <span class="glass-glider" aria-hidden="true"></span>
-            <button type="button" class="glass-tab active" role="tab" aria-selected="true" data-currency="INR">
-              <span class="glass-tab-label">₹ INR</span>
+        <div class="nav-controls">
+          <!-- Segmented Currency Selector -->
+          <div class="seg-tabs" id="currency-tabs" role="tablist" aria-label="Currency selector">
+            <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-currency="INR">
+              ₹ INR
             </button>
-            <button type="button" class="glass-tab" role="tab" aria-selected="false" data-currency="USD">
-              <span class="glass-tab-label">$ USD</span>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-currency="USD">
+              $ USD
             </button>
-            <button type="button" class="glass-tab" role="tab" aria-selected="false" data-currency="EUR">
-              <span class="glass-tab-label">€ EUR</span>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-currency="EUR">
+              € EUR
             </button>
-            <button type="button" class="glass-tab" role="tab" aria-selected="false" data-currency="GBP">
-              <span class="glass-tab-label">£ GBP</span>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-currency="GBP">
+              £ GBP
             </button>
           </div>
 
-          <button type="button" id="load-sample-btn" class="btn btn-glass-dark">
-            <span class="btn-surface">
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3v12" />
-                <path d="m7 10 5 5 5-5" />
-                <path d="M5 21h14" />
-              </svg>
-              <span>Load Sample</span>
-            </span>
-          </button>
-
-          <button type="button" id="reset-btn" class="btn btn-glass-dark-subtle">
-            <span class="btn-surface">
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                <path d="M3 3v5h5" />
-              </svg>
-              <span>Reset</span>
-            </span>
-          </button>
+          <button type="button" id="load-sample-btn" class="nav-btn">Load Sample</button>
+          <button type="button" id="reset-btn" class="nav-btn">Reset</button>
+          <a href="./index.html" class="nav-btn nav-btn-link">← Overview</a>
         </div>
-      </div>
-      <!-- Golden scroll progress hairline -->
-      <div class="gold-scroll-track" aria-hidden="true">
-        <div id="gold-scroll-bar" class="gold-scroll-bar"></div>
       </div>
     </header>
 
-    <main id="demo-workspace" class="workspace">
-      <!-- Left Column: Interactive Bill Builder -->
-      <section class="builder-column no-print" aria-label="Bill Builder">
-        <!-- Session Title -->
-        <div class="panel reveal-on-scroll" data-reveal>
-          <div class="panel-head">
-            <h2>Hangout Session</h2>
-            <span class="meta-pill" id="session-stats-pill">0 friends · 0 items</span>
-          </div>
-          <div class="gold-rule" aria-hidden="true"></div>
-          <div class="field-group">
-            <label for="session-title">Bill / Canteen Name</label>
-            <input
-              id="session-title"
-              type="text"
-              maxlength="48"
-              placeholder="e.g. Evening Canteen — Chai &amp; Samosa"
-            />
-          </div>
+    <main class="workspace">
+      <div class="workspace-header no-print">
+        <div class="band-eyebrow">
+          <span>LIVE BILL SPLITTER // INTEGER-CENT LEDGER</span>
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span class="meta-count" id="session-stats-pill">0 FRIENDS · 0 ITEMS</span>
         </div>
+        <h1 class="workspace-title">Split the table, export the receipt.</h1>
+      </div>
 
-        <!-- Friends / Participants -->
-        <div class="panel reveal-on-scroll" data-reveal>
-          <div class="panel-head">
-            <h2>Friends in This Bill</h2>
-            <span class="hint-text">Separate multiple names with commas</span>
+      <div class="workspace-grid">
+        <!-- Left Column: Interactive Bill Builder -->
+        <section class="builder-column no-print" aria-label="Bill Builder">
+          <!-- 01 Session -->
+          <div class="section-block">
+            <div class="section-head">
+              <h2>01 · Hangout Session</h2>
+              <span class="mono-note">AUTO-SAVED LOCALLY</span>
+            </div>
+            <div class="field-group">
+              <label for="session-title">Bill / Canteen Name</label>
+              <input
+                id="session-title"
+                type="text"
+                maxlength="48"
+                placeholder="e.g. Evening Canteen — Chai &amp; Samosa"
+              />
+            </div>
           </div>
-          <div class="gold-rule" aria-hidden="true"></div>
 
-          <form id="friend-form" class="inline-form">
-            <label class="sr-only" for="friend-name-input">Friend name</label>
-            <input
-              id="friend-name-input"
-              type="text"
-              placeholder="Add friend (e.g. Aarav, Priya, Kabir)"
-              autocomplete="off"
-            />
-            <button type="submit" class="btn btn-primary">
-              <span class="btn-surface">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M19 8v6" />
-                  <path d="M22 11h-6" />
-                </svg>
-                <span>Add</span>
-              </span>
-            </button>
-          </form>
-
-          <div id="friends-list" class="friends-chip-grid" aria-live="polite"></div>
-        </div>
-
-        <!-- Dishes & Shared Snacks -->
-        <div class="panel reveal-on-scroll" data-reveal>
-          <div class="panel-head">
-            <h2>Dishes &amp; Shared Snacks</h2>
-            <button type="button" id="split-all-items-btn" class="link-btn">
-              Assign all items to everyone
-            </button>
-          </div>
-          <div class="gold-rule" aria-hidden="true"></div>
-
-          <form id="item-form" class="item-add-form">
-            <div class="item-inputs-row">
-              <div class="field-group grow">
-                <label for="item-name-input">Dish / Snack</label>
-                <input
-                  id="item-name-input"
-                  type="text"
-                  placeholder="e.g. Masala Chai, Paneer Roll, Fries"
-                  autocomplete="off"
-                  required
-                />
-              </div>
-              <div class="field-group price-col">
-                <label for="item-price-input">Unit Price</label>
-                <input
-                  id="item-price-input"
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  placeholder="0.00"
-                  required
-                />
-              </div>
-              <div class="field-group qty-col">
-                <label for="item-qty-input">Qty</label>
-                <input
-                  id="item-qty-input"
-                  type="number"
-                  min="1"
-                  step="1"
-                  value="1"
-                  required
-                />
-              </div>
+          <!-- 02 Friends -->
+          <div class="section-block">
+            <div class="section-head">
+              <h2>02 · Friends in This Bill</h2>
+              <span class="mono-note">COMMA-SEPARATED SUPPORTED</span>
             </div>
 
-            <div class="new-item-assignees-row">
-              <span class="field-mini-label">Split between:</span>
-              <div id="new-item-assignees" class="assignee-pill-row"></div>
-              <button type="submit" class="btn btn-primary add-dish-btn">
-                <span class="btn-surface">
-                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 5v14" />
-                    <path d="M5 12h14" />
-                  </svg>
-                  <span>Add Dish</span>
-                </span>
+            <form id="friend-form" class="inline-form">
+              <label class="sr-only" for="friend-name-input">Friend name</label>
+              <input
+                id="friend-name-input"
+                type="text"
+                placeholder="Add friend (e.g. Aarav, Priya, Kabir)"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-indigo">Add</button>
+            </form>
+
+            <div id="friends-list" class="friends-chip-grid" aria-live="polite"></div>
+          </div>
+
+          <!-- 03 Dishes & Shared Snacks -->
+          <div class="section-block">
+            <div class="section-head">
+              <h2>03 · Dishes &amp; Shared Snacks</h2>
+              <button type="button" id="split-all-items-btn" class="link-btn">
+                Assign all to everyone
               </button>
             </div>
-          </form>
 
-          <div id="unassigned-alert" class="alert-banner hidden" role="status">
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-              <line x1="12" y1="9" x2="12" y2="13" />
-              <line x1="12" y1="17" x2="12.01" y2="17" />
-            </svg>
-            <span id="unassigned-alert-text"></span>
-          </div>
-
-          <ul id="items-list" class="items-list" aria-live="polite"></ul>
-        </div>
-
-        <!-- Taxes & Extra Charges (Split Evenly) -->
-        <div class="panel reveal-on-scroll" data-reveal>
-          <div class="panel-head">
-            <h2>Taxes &amp; Extra Charges</h2>
-            <span class="hint-text">Split evenly across all friends</span>
-          </div>
-          <div class="gold-rule" aria-hidden="true"></div>
-
-          <div class="charges-grid">
-            <div class="field-group">
-              <div class="label-with-toggle">
-                <label for="tax-value-input">Tax (GST / VAT)</label>
-                <!-- Apple-style Frosted Glass Tabs for Tax Mode -->
-                <div class="glass-tabs glass-tabs-mini" id="tax-mode-tabs" role="tablist" aria-label="Tax calculation mode">
-                  <span class="glass-glider" aria-hidden="true"></span>
-                  <button type="button" id="tax-mode-percent" class="glass-tab active" role="tab" aria-selected="true" data-mode="percent">
-                    <span class="glass-tab-label">%</span>
-                  </button>
-                  <button type="button" id="tax-mode-flat" class="glass-tab" role="tab" aria-selected="false" data-mode="flat">
-                    <span class="glass-tab-label">Flat</span>
-                  </button>
+            <form id="item-form" class="item-add-form">
+              <div class="item-inputs-row">
+                <div class="field-group grow">
+                  <label for="item-name-input">Dish / Snack</label>
+                  <input
+                    id="item-name-input"
+                    type="text"
+                    placeholder="e.g. Masala Chai, Paneer Roll, Fries"
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+                <div class="field-group price-col">
+                  <label for="item-price-input">Unit Price (<span data-currency-symbol>₹</span>)</label>
+                  <div class="input-with-prefix">
+                    <span class="input-prefix" id="price-currency-prefix" data-currency-symbol>₹</span>
+                    <input
+                      id="item-price-input"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      placeholder="0.00"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="field-group qty-col">
+                  <label for="item-qty-input">Qty</label>
+                  <input
+                    id="item-qty-input"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="1"
+                    required
+                  />
                 </div>
               </div>
-              <input
-                id="tax-value-input"
-                type="number"
-                min="0"
-                step="0.01"
-                value="5"
-                placeholder="0"
-              />
+
+              <div class="new-item-assignees-row">
+                <span class="mono-note">SPLIT BETWEEN</span>
+                <div id="new-item-assignees" class="assignee-pill-row"></div>
+                <button type="submit" class="btn btn-outline add-dish-btn">Add Dish</button>
+              </div>
+            </form>
+
+            <div id="unassigned-alert" class="alert-banner hidden" role="status">
+              <span id="unassigned-alert-text"></span>
             </div>
 
-            <div class="field-group">
-              <label for="extra-charges-input">Extra Charges (Packaging / Service / Tip)</label>
-              <input
-                id="extra-charges-input"
-                type="number"
-                min="0"
-                step="0.01"
-                value="0"
-                placeholder="0.00"
-              />
+            <ul id="items-list" class="items-list" aria-live="polite"></ul>
+          </div>
+
+          <!-- 04 Taxes & Extra Charges -->
+          <div class="section-block">
+            <div class="section-head">
+              <h2>04 · Taxes &amp; Extra Charges</h2>
+              <span class="mono-note">SPLIT EVENLY ACROSS FRIENDS</span>
             </div>
+
+            <div class="charges-grid">
+              <div class="field-group">
+                <div class="label-with-toggle">
+                  <label for="tax-value-input">Tax (<span id="tax-mode-label">%</span>)</label>
+                  <div class="seg-tabs seg-tabs-mini" id="tax-mode-tabs" role="tablist" aria-label="Tax calculation mode">
+                    <button type="button" id="tax-mode-percent" class="seg-tab active" role="tab" aria-selected="true" data-mode="percent">
+                      %
+                    </button>
+                    <button type="button" id="tax-mode-flat" class="seg-tab" role="tab" aria-selected="false" data-mode="flat">
+                      Flat
+                    </button>
+                  </div>
+                </div>
+                <div class="input-with-prefix">
+                  <span class="input-prefix" id="tax-unit-prefix">%</span>
+                  <input
+                    id="tax-value-input"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value="5"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="extra-charges-input">Extra Charges (<span data-currency-symbol>₹</span>)</label>
+                <div class="input-with-prefix">
+                  <span class="input-prefix" id="extra-currency-prefix" data-currency-symbol>₹</span>
+                  <input
+                    id="extra-charges-input"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                    placeholder="0.00"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <p id="even-split-summary" class="even-split-note"></p>
           </div>
+        </section>
 
-          <p id="even-split-summary" class="even-split-note"></p>
-        </div>
-      </section>
+        <!-- Right Column: Thermal Receipt Summary Card -->
+        <aside class="receipt-column" aria-label="Thermal Receipt Summary">
+          <div class="receipt-toolbar no-print">
+            <div class="seg-tabs" id="receipt-view-tabs" role="tablist" aria-label="Summary view mode">
+              <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-view="thermal">
+                Receipt
+              </button>
+              <button type="button" class="seg-tab" role="tab" aria-selected="false" data-view="cards">
+                Friends
+              </button>
+              <button type="button" class="seg-tab" role="tab" aria-selected="false" data-view="raw">
+                Raw Text
+              </button>
+            </div>
 
-      <!-- Right Column: Receipt & Split Views -->
-      <aside class="receipt-column reveal-on-scroll" data-reveal aria-label="Thermal Receipt Summary">
-        <div class="receipt-toolbar no-print">
-          <!-- Apple-style Frosted Glass View Switcher -->
-          <div class="glass-tabs" id="receipt-view-tabs" role="tablist" aria-label="Summary view mode">
-            <span class="glass-glider" aria-hidden="true"></span>
-            <button type="button" class="glass-tab active" role="tab" aria-selected="true" data-view="thermal">
-              <span class="glass-tab-label">Receipt</span>
-            </button>
-            <button type="button" class="glass-tab" role="tab" aria-selected="false" data-view="cards">
-              <span class="glass-tab-label">Friends</span>
-            </button>
-            <button type="button" class="glass-tab" role="tab" aria-selected="false" data-view="raw">
-              <span class="glass-tab-label">Raw Text</span>
-            </button>
-          </div>
-
-          <div class="receipt-toolbar-actions">
-            <button type="button" id="copy-receipt-btn" class="btn btn-gold">
-              <span class="btn-surface">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
+            <div class="receipt-toolbar-actions">
+              <button type="button" id="copy-receipt-btn" class="btn btn-indigo">
                 <span id="copy-btn-label">Copy Receipt</span>
-              </span>
-            </button>
-
-            <button type="button" id="download-txt-btn" class="btn btn-glass" title="Download as .txt">
-              <span class="btn-surface">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span>.TXT</span>
-              </span>
-            </button>
-
-            <button type="button" id="print-receipt-btn" class="btn btn-glass" title="Print receipt">
-              <span class="btn-surface">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 6 2 18 2 18 9" />
-                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-                  <rect x="6" y="14" width="12" height="8" />
-                </svg>
-                <span>Print</span>
-              </span>
-            </button>
+              </button>
+              <button type="button" id="download-txt-btn" class="btn btn-outline">.TXT</button>
+              <button type="button" id="print-receipt-btn" class="btn btn-outline">Print</button>
+            </div>
           </div>
-        </div>
 
-        <!-- View 1 & 3: Thermal Paper Card -->
-        <div id="thermal-paper-wrap" class="thermal-paper-wrap">
-          <div class="thermal-edge thermal-edge-top" aria-hidden="true"></div>
-          <article id="thermal-receipt" class="thermal-receipt">
-            <div id="receipt-visual"></div>
-            <pre id="receipt-raw" class="receipt-raw hidden" aria-label="Plain text thermal receipt"></pre>
-          </article>
-          <div class="thermal-edge thermal-edge-bottom" aria-hidden="true"></div>
-        </div>
+          <div id="thermal-paper-wrap" class="thermal-paper-wrap">
+            <article id="thermal-receipt" class="thermal-receipt">
+              <div id="receipt-visual"></div>
+              <pre id="receipt-raw" class="receipt-raw hidden" aria-label="Plain text thermal receipt"></pre>
+            </article>
+          </div>
 
-        <!-- View 2: Friends Settlement Breakdown -->
-        <div id="person-cards-view" class="person-cards-view hidden" aria-live="polite"></div>
-      </aside>
+          <div id="person-cards-view" class="person-cards-view hidden" aria-live="polite"></div>
+        </aside>
+      </div>
     </main>
 
-    <script type="module" src="./src/app.js"></script>
+    <script defer src="./src/splitter.js"></script>
+    <script defer src="./src/app.js"></script>
   </body>
 </html>
