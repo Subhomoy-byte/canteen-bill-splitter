@@ -1,0 +1,9 @@
+{
+  "name": "canteen-bill-splitter",
+  "version": "1.0.0",
+  "description": "Fast canteen and hangout bill splitter with a copyable thermal-receipt summary card.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/splitter.test.js"
+  }
+}

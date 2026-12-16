@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CanteenSplit — Hangout Bill Splitter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 3h16v18l-2-1.5L16 21l-2-1.5L12 21l-2-1.5L8 21l-2-1.5L4 21V3z" />
+              <path d="M8 8h8" />
+              <path d="M8 12h8" />
+              <path d="M8 16h4" />
+            </svg>
+          </span>
+          <div>
+            <h1>CanteenSplit</h1>
+            <p class="brand-subtitle">Fast hangout &amp; canteen bill splitter</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="sr-only" for="currency-select">Currency</label>
+          <select id="currency-select" class="select-input" title="Currency">
+            <option value="INR">₹ INR</option>
+            <option value="USD">$ USD</option>
+            <option value="EUR">€ EUR</option>
+            <option value="GBP">£ GBP</option>
+          </select>
+
+          <button type="button" id="load-sample-btn" class="btn btn-secondary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            Load Sample
+          </button>
+
+          <button type="button" id="reset-btn" class="btn btn-ghost">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            Reset
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left Column: Interactive Bill Builder -->
+      <section class="builder-column no-print" aria-label="Bill Builder">
+        <!-- Session Title -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Hangout Session</h2>
+            <span class="meta-pill" id="session-stats-pill">0 friends · 0 items</span>
+          </div>
+          <div class="field-group">
+            <label for="session-title">Bill / Canteen Name</label>
+            <input
+              id="session-title"
+              type="text"
+              maxlength="48"
+              placeholder="e.g. Evening Canteen — Chai &amp; Samosa"
+            />
+          </div>
+        </div>
+
+        <!-- Step 1: Friends / Participants -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Friends in This Bill</h2>
+            <span class="hint-text">Tip: separate multiple names with commas</span>
+          </div>
+
+          <form id="friend-form" class="inline-form">
+            <label class="sr-only" for="friend-name-input">Friend name</label>
+            <input
+              id="friend-name-input"
+              type="text"
+              placeholder="Add friend (e.g. Aarav, Priya, Kabir)"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M19 8v6" />
+                <path d="M22 11h-6" />
+              </svg>
+              Add
+            </button>
+          </form>
+
+          <div id="friends-list" class="friends-chip-grid" aria-live="polite"></div>
+        </div>
+
+        <!-- Step 2: Dishes & Shared Snacks -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Dishes &amp; Shared Snacks</h2>
+            <button type="button" id="split-all-items-btn" class="link-btn">
+              Assign all items to everyone
+            </button>
+          </div>
+
+          <form id="item-form" class="item-add-form">
+            <div class="item-inputs-row">
+              <div class="field-group grow">
+                <label for="item-name-input">Dish / Snack</label>
+                <input
+                  id="item-name-input"
+                  type="text"
+                  placeholder="e.g. Masala Chai, Paneer Roll, Fries"
+                  autocomplete="off"
+                  required
+                />
+              </div>
+              <div class="field-group price-col">
+                <label for="item-price-input">Unit Price</label>
+                <input
+                  id="item-price-input"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                  required
+                />
+              </div>
+              <div class="field-group qty-col">
+                <label for="item-qty-input">Qty</label>
+                <input
+                  id="item-qty-input"
+                  type="number"
+                  min="1"
+                  step="1"
+                  value="1"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="new-item-assignees-row">
+              <span class="field-mini-label">Split between:</span>
+              <div id="new-item-assignees" class="assignee-pill-row"></div>
+              <button type="submit" class="btn btn-primary add-dish-btn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+                Add Dish
+              </button>
+            </div>
+          </form>
+
+          <div id="unassigned-alert" class="alert-banner hidden" role="status">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span id="unassigned-alert-text"></span>
+          </div>
+
+          <ul id="items-list" class="items-list" aria-live="polite"></ul>
+        </div>
+
+        <!-- Step 3: Taxes & Extra Charges (Split Evenly) -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Taxes &amp; Extra Charges</h2>
+            <span class="hint-text">Split evenly across all friends</span>
+          </div>
+
+          <div class="charges-grid">
+            <div class="field-group">
+              <div class="label-with-toggle">
+                <label for="tax-value-input">Tax (GST / VAT)</label>
+                <div class="segmented" role="group" aria-label="Tax calculation mode">
+                  <button type="button" id="tax-mode-percent" class="seg-btn active" data-mode="percent">%</button>
+                  <button type="button" id="tax-mode-flat" class="seg-btn" data-mode="flat">Flat</button>
+                </div>
+              </div>
+              <input
+                id="tax-value-input"
+                type="number"
+                min="0"
+                step="0.01"
+                value="5"
+                placeholder="0"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="extra-charges-input">Extra Charges (Packaging / Service / Tip)</label>
+              <input
+                id="extra-charges-input"
+                type="number"
+                min="0"
+                step="0.01"
+                value="0"
+                placeholder="0.00"
+              />
+            </div>
+          </div>
+
+          <p id="even-split-summary" class="even-split-note"></p>
+        </div>
+      </section>
+
+      <!-- Right Column: Thermal Receipt Summary Card -->
+      <aside class="receipt-column" aria-label="Thermal Receipt Summary">
+        <div class="receipt-toolbar no-print">
+          <div class="receipt-toolbar-actions">
+            <button type="button" id="copy-receipt-btn" class="btn btn-primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="copy-btn-label">Copy Receipt</span>
+            </button>
+
+            <button type="button" id="download-txt-btn" class="btn btn-secondary" title="Download as .txt">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              .TXT
+            </button>
+
+            <button type="button" id="print-receipt-btn" class="btn btn-secondary" title="Print receipt">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              Print
+            </button>
+          </div>
+
+          <button type="button" id="toggle-raw-btn" class="link-btn">Raw text</button>
+        </div>
+
+        <!-- Thermal Paper Card -->
+        <div class="thermal-paper-wrap">
+          <div class="thermal-edge thermal-edge-top" aria-hidden="true"></div>
+          <article id="thermal-receipt" class="thermal-receipt">
+            <div id="receipt-visual"></div>
+            <pre id="receipt-raw" class="receipt-raw hidden" aria-label="Plain text thermal receipt"></pre>
+          </article>
+          <div class="thermal-edge thermal-edge-bottom" aria-hidden="true"></div>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
