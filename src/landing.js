@@ -11,6 +11,10 @@ const prefersReduced =
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+function isLightTheme() {
+  return document.documentElement.getAttribute("data-theme") === "light";
+}
+
 function splitHeadlineIntoGlyphs(el) {
   if (!el) return;
   const text = el.textContent.trim();
@@ -87,6 +91,7 @@ function initHeroShader() {
       precision highp float;
       uniform vec2 u_res;
       uniform float u_time;
+      uniform float u_light;
 
       float ribbon(vec2 uv, float phase, float f1, float f2, float amp, float thickness) {
         float y = 0.46
@@ -109,8 +114,16 @@ function initHeroShader() {
         float distCenter = length((uv - vec2(0.5, 0.46)) * vec2(1.0, 1.5));
         float softGlow = smoothstep(0.75, 0.0, distCenter) * 0.22;
 
-        vec3 color = indigo + violet + cyan + vec3(0.32, 0.34, 0.86) * softGlow;
-        float alpha = clamp(r1 * 0.85 + r2 * 0.75 + r3 * 0.65 + softGlow, 0.0, 1.0);
+        vec3 darkColor = indigo + violet + cyan + vec3(0.32, 0.34, 0.86) * softGlow;
+        vec3 lightColor = mix(
+          vec3(0.31, 0.27, 0.90) * r1 + vec3(0.49, 0.23, 0.93) * r2 + vec3(0.05, 0.58, 0.72) * r3,
+          vec3(0.38, 0.35, 0.92),
+          softGlow * 0.4
+        );
+
+        vec3 color = mix(darkColor, lightColor, u_light);
+        float alphaSum = clamp(r1 * 0.85 + r2 * 0.75 + r3 * 0.65 + softGlow, 0.0, 1.0);
+        float alpha = mix(alphaSum, alphaSum * 0.46, u_light);
         gl_FragColor = vec4(color, alpha);
       }
     `;
@@ -145,6 +158,7 @@ function initHeroShader() {
 
       const uRes = gl.getUniformLocation(prog, "u_res");
       const uTime = gl.getUniformLocation(prog, "u_time");
+      const uLight = gl.getUniformLocation(prog, "u_light");
 
       const drawGL = (now) => {
         const { w, h } = resizeCanvas();
@@ -153,6 +167,7 @@ function initHeroShader() {
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.uniform2f(uRes, w, h);
         gl.uniform1f(uTime, prefersReduced ? 1.2 : now * 0.001);
+        gl.uniform1f(uLight, isLightTheme() ? 1.0 : 0.0);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         if (!prefersReduced) {
           window.requestAnimationFrame(drawGL);
@@ -160,6 +175,9 @@ function initHeroShader() {
       };
 
       window.addEventListener("resize", () => resizeCanvas());
+      window.addEventListener("canteen:themechange", () => {
+        if (prefersReduced) drawGL(1200);
+      });
       window.requestAnimationFrame(drawGL);
       return;
     }
@@ -178,9 +196,10 @@ function initHeroShader() {
   const draw2D = (now) => {
     const { w, h, dpr } = resizeCanvas();
     const t = prefersReduced ? 1.2 : now * 0.001;
+    const light = isLightTheme();
     ctx.clearRect(0, 0, w, h);
     ctx.save();
-    ctx.globalCompositeOperation = "lighter";
+    ctx.globalCompositeOperation = light ? "source-over" : "lighter";
     ctx.lineCap = "round";
 
     for (const r of ribbons) {
@@ -195,7 +214,7 @@ function initHeroShader() {
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = r.color;
+      ctx.strokeStyle = light ? r.color.replace(/[\d.]+\)$/, "0.34)") : r.color;
       ctx.lineWidth = 36 * dpr;
       ctx.stroke();
     }
@@ -205,6 +224,9 @@ function initHeroShader() {
     }
   };
 
+  window.addEventListener("canteen:themechange", () => {
+    if (prefersReduced) draw2D(1200);
+  });
   window.requestAnimationFrame(draw2D);
 }
 
@@ -236,8 +258,12 @@ function setupCanvasLoop(canvas, renderFn) {
   };
 
   if (prefersReduced || typeof IntersectionObserver === "undefined") {
-    const { w, h, dpr } = syncSize();
-    renderFn(ctx, w, h, dpr, 1.4);
+    const drawStatic = () => {
+      const { w, h, dpr } = syncSize();
+      renderFn(ctx, w, h, dpr, 1.4);
+    };
+    drawStatic();
+    window.addEventListener("canteen:themechange", drawStatic);
     return;
   }
 
@@ -260,6 +286,10 @@ function setupCanvasLoop(canvas, renderFn) {
   observer.observe(canvas);
 }
 
+function inkRgba(alpha) {
+  return isLightTheme() ? `rgba(10, 10, 10, ${alpha})` : `rgba(255, 255, 255, ${alpha})`;
+}
+
 function initEngineTiles() {
   // Tile 1: Travelling waveform modulated along x
   setupCanvasLoop(document.getElementById("tile-canvas-1"), (ctx, w, h, dpr, t) => {
@@ -273,7 +303,7 @@ function initEngineTiles() {
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.78)";
+    ctx.strokeStyle = inkRgba(0.78);
     ctx.lineWidth = 1.35 * dpr;
     ctx.stroke();
   });
@@ -292,7 +322,7 @@ function initEngineTiles() {
       for (let c = 0; c < cols; c++) {
         const phase = c * 0.65 + r * 1.9;
         const alpha = 0.14 + 0.68 * (0.5 + 0.5 * Math.sin(t * 2.2 + phase));
-        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+        ctx.fillStyle = inkRgba(alpha.toFixed(3));
         ctx.fillRect(c * (bw + gap), startY + r * (bh + gap), bw, bh);
       }
     }
@@ -315,7 +345,7 @@ function initEngineTiles() {
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = `rgba(255, 255, 255, ${ln.alpha})`;
+      ctx.strokeStyle = inkRgba(ln.alpha);
       ctx.lineWidth = 1.2 * dpr;
       ctx.stroke();
     }
@@ -330,20 +360,20 @@ function initEngineTiles() {
 
     ctx.beginPath();
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+    ctx.strokeStyle = inkRgba(0.16);
     ctx.lineWidth = 1.2 * dpr;
     ctx.stroke();
 
     const start = t * 1.45;
     ctx.beginPath();
     ctx.arc(cx, cy, radius, start, start + Math.PI * 0.78);
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.88)";
+    ctx.strokeStyle = inkRgba(0.88);
     ctx.lineWidth = 1.6 * dpr;
     ctx.stroke();
 
     ctx.beginPath();
     ctx.arc(cx, cy, 2.5 * dpr, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+    ctx.fillStyle = inkRgba(0.9);
     ctx.fill();
   });
 }
@@ -388,9 +418,9 @@ function initSpectrumField() {
       if (isSelected) {
         peakSelected = Math.max(peakSelected, norm);
         markerMinY = Math.min(markerMinY, y);
-        ctx.fillStyle = "#6366F1";
+        ctx.fillStyle = isLightTheme() ? "#4F46E5" : "#6366F1";
       } else {
-        ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.fillStyle = inkRgba(0.16);
       }
 
       ctx.fillRect(x, y, barW, barH);
@@ -402,7 +432,7 @@ function initSpectrumField() {
     const boxY = Math.max(12 * dpr, markerMinY - 8 * dpr);
     const boxH = padTop + usableH - boxY + 4 * dpr;
 
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.52)";
+    ctx.strokeStyle = inkRgba(0.54);
     ctx.lineWidth = 1 * dpr;
     ctx.strokeRect(boxX, boxY, boxW, boxH);
 

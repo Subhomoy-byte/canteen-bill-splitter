@@ -11,6 +11,13 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./landing.css" />
+    <script>
+      try {
+        if (localStorage.getItem("canteen-split-theme-v1") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <!-- Full-Screen Intro Stage -->
@@ -32,7 +39,12 @@
           <a href="#band-faq" class="nav-link">04 FAQ</a>
         </nav>
 
-        <a href="./demo.html" class="nav-cta">Open Demo</a>
+        <div class="nav-actions">
+          <button type="button" id="theme-toggle-btn" class="nav-theme-btn" aria-pressed="false">
+            Light Mode
+          </button>
+          <a href="./demo.html" class="nav-cta">Open Demo</a>
+        </div>
       </div>
     </header>
 
@@ -306,6 +318,7 @@
       </div>
     </footer>
 
+    <script defer src="./src/theme.js"></script>
     <script defer src="./src/landing.js"></script>
   </body>
 </html>

@@ -11,6 +11,13 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script>
+      try {
+        if (localStorage.getItem("canteen-split-theme-v1") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <!-- Fixed Translucent Nav (matching landing page) -->
@@ -39,6 +46,9 @@
 
           <button type="button" id="load-sample-btn" class="nav-btn">Load Sample</button>
           <button type="button" id="reset-btn" class="nav-btn">Reset</button>
+          <button type="button" id="theme-toggle-btn" class="nav-btn" aria-pressed="false">
+            Light Mode
+          </button>
           <a href="./index.html" class="nav-btn nav-btn-link">← Overview</a>
         </div>
       </div>
@@ -246,6 +256,7 @@
       </div>
     </main>
 
+    <script defer src="./src/theme.js"></script>
     <script defer src="./src/splitter.js"></script>
     <script defer src="./src/app.js"></script>
   </body>
