@@ -3,6 +3,7 @@ import {
   formatMoney,
   formatReceiptText,
 } from "./splitter.js";
+import { createCardSwap } from "./card-swap.js";
 
 const STORAGE_KEY = "canteen-split-session-v1";
 
@@ -109,7 +110,14 @@ let receiptView = "thermal"; // 'thermal' | 'cards' | 'raw'
 // DOM references
 const sessionTitleInput = document.getElementById("session-title");
 const sessionStatsPill = document.getElementById("session-stats-pill");
+const navSectionTabsEl = document.getElementById("nav-section-tabs");
 const currencyTabsEl = document.getElementById("currency-tabs");
+const heroShowcaseEl = document.getElementById("hero-showcase");
+const demoWorkspaceEl = document.getElementById("demo-workspace");
+const viewDemoBtn = document.getElementById("view-demo-btn");
+const heroReplayBtn = document.getElementById("hero-replay-btn");
+const heroNextCardBtn = document.getElementById("hero-next-card-btn");
+const heroCardSwapEl = document.getElementById("hero-card-swap");
 
 const friendForm = document.getElementById("friend-form");
 const friendNameInput = document.getElementById("friend-name-input");
@@ -185,9 +193,20 @@ function positionGlider(container) {
 }
 
 function syncAllGliders() {
+  positionGlider(navSectionTabsEl);
   positionGlider(currencyTabsEl);
   positionGlider(taxModeTabsEl);
   positionGlider(receiptViewTabsEl);
+}
+
+function setActiveNavTab(sectionName) {
+  if (!navSectionTabsEl) return;
+  navSectionTabsEl.querySelectorAll(".glass-tab").forEach((btn) => {
+    const active = btn.getAttribute("data-nav") === sectionName;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+  positionGlider(navSectionTabsEl);
 }
 
 /**
@@ -202,6 +221,10 @@ function initScrollAnimations() {
     const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
     if (goldScrollBar) {
       goldScrollBar.style.transform = `scaleX(${ratio})`;
+    }
+    if (demoWorkspaceEl) {
+      const demoTop = demoWorkspaceEl.getBoundingClientRect().top;
+      setActiveNavTab(demoTop <= 220 ? "demo" : "hero");
     }
   };
 
@@ -909,6 +932,47 @@ resetBtn.addEventListener("click", () => {
   state = createEmptySession();
   newItemAssigneeIds.clear();
   render();
+});
+
+// Initialize GSAP CardSwap Hero Stack + Demo Navigation
+const heroCardSwap = createCardSwap(heroCardSwapEl, {
+  width: 340,
+  height: 232,
+  cardDistance: 36,
+  verticalDistance: 32,
+  delay: 4200,
+  pauseOnHover: true,
+  skewAmount: 4,
+  easing: "elastic",
+});
+
+function scrollToSection(sectionName) {
+  const target = sectionName === "demo" ? demoWorkspaceEl : heroShowcaseEl;
+  if (!target) return;
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  setActiveNavTab(sectionName);
+  if (sectionName === "demo") {
+    window.setTimeout(() => sessionTitleInput?.focus({ preventScroll: true }), 420);
+  }
+}
+
+navSectionTabsEl?.addEventListener("click", (e) => {
+  const tab = e.target.closest("[data-nav]");
+  if (!tab) return;
+  scrollToSection(tab.getAttribute("data-nav"));
+});
+
+viewDemoBtn?.addEventListener("click", (e) => {
+  e.preventDefault();
+  scrollToSection("demo");
+});
+
+heroReplayBtn?.addEventListener("click", () => {
+  heroCardSwap.replay();
+});
+
+heroNextCardBtn?.addEventListener("click", () => {
+  heroCardSwap.next();
 });
 
 window.addEventListener("resize", syncAllGliders);

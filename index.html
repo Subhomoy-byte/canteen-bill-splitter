@@ -27,12 +27,23 @@
             </svg>
           </span>
           <div>
-            <h1>CanteenSplit</h1>
+            <span class="brand-name">CanteenSplit</span>
             <p class="brand-subtitle">Hangout &amp; canteen bill splitter</p>
           </div>
         </div>
 
         <div class="topbar-actions">
+          <!-- Apple-style Frosted Glass Page Jump Tabs -->
+          <div class="glass-tabs glass-tabs-dark glass-tabs-compact" id="nav-section-tabs" role="tablist" aria-label="Page section">
+            <span class="glass-glider" aria-hidden="true"></span>
+            <button type="button" class="glass-tab active" role="tab" aria-selected="true" data-nav="hero">
+              <span class="glass-tab-label">Overview</span>
+            </button>
+            <button type="button" class="glass-tab" role="tab" aria-selected="false" data-nav="demo">
+              <span class="glass-tab-label">Live Demo</span>
+            </button>
+          </div>
+
           <!-- Apple-style Frosted Glass Currency Switcher -->
           <div class="glass-tabs glass-tabs-dark glass-tabs-compact" id="currency-tabs" role="tablist" aria-label="Currency selector">
             <span class="glass-glider" aria-hidden="true"></span>
@@ -78,7 +89,160 @@
       </div>
     </header>
 
-    <main class="workspace">
+    <!-- Hero Showcase with Perspective CardSwap Stack -->
+    <section id="hero-showcase" class="hero-showcase no-print" aria-label="CanteenSplit Overview">
+      <div class="hero-grid">
+        <div class="hero-copy reveal-on-scroll" data-reveal>
+          <h1 class="hero-title">Split every chai, snack platter, and GST down to the last paisa.</h1>
+          <p class="hero-lead">
+            Built for chaotic college canteens and late-night hangouts. Add your squad in one line,
+            assign shared or solo dishes in a tap, distribute taxes and packaging evenly, and copy a
+            crisp thermal receipt straight to your group chat.
+          </p>
+
+          <ul class="hero-highlights">
+            <li class="hero-highlight-item">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span>Batch-add friends with commas &amp; toggle shared plates in 1 click</span>
+            </li>
+            <li class="hero-highlight-item">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="5" x2="5" y2="19" />
+                <circle cx="6.5" cy="6.5" r="2.5" />
+                <circle cx="17.5" cy="17.5" r="2.5" />
+              </svg>
+              <span>Exact integer-cent math splits GST &amp; extra fees with zero rounding drift</span>
+            </li>
+            <li class="hero-highlight-item">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 3h16v18l-2-1.5L16 21l-2-1.5L12 21l-2-1.5L8 21l-2-1.5L4 21V3z" />
+                <path d="M8 8h8" />
+                <path d="M8 12h6" />
+              </svg>
+              <span>Copyable thermal receipt card, raw WhatsApp text, .TXT export &amp; print view</span>
+            </li>
+          </ul>
+
+          <div class="hero-cta-row">
+            <a href="#demo-workspace" id="view-demo-btn" class="btn btn-gold btn-hero">
+              <span class="btn-surface">
+                <span>View Demo</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <polyline points="19 12 12 19 5 12" />
+                </svg>
+              </span>
+            </a>
+
+            <button type="button" id="hero-replay-btn" class="btn btn-glass">
+              <span class="btn-surface">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                <span>Replay Stack</span>
+              </span>
+            </button>
+
+            <button type="button" id="hero-next-card-btn" class="btn btn-glass">
+              <span class="btn-surface">
+                <span>Next Card</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Perspective CardSwap Stage -->
+        <div class="hero-stage-col reveal-on-scroll" data-reveal>
+          <div id="hero-card-swap" class="card-swap-root" aria-label="Interactive feature stack">
+            <div class="card-swap-stage">
+              <article class="swap-card swap-card-emerald" data-card-index="0">
+                <div class="swap-card-top">
+                  <span class="swap-card-tag">01 · Hangout Squad</span>
+                  <svg class="swap-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M19 8v6" />
+                    <path d="M22 11h-6" />
+                  </svg>
+                </div>
+                <div class="swap-card-rule" aria-hidden="true"></div>
+                <h2>Add Friends Instantly</h2>
+                <p>Type comma-separated names like <code>Aarav, Priya, Kabir, Meera</code> and track everyone in one live session.</p>
+                <div class="swap-card-preview">
+                  <span>Aarav · ₹186.25</span>
+                  <span>Priya · ₹128.75</span>
+                </div>
+              </article>
+
+              <article class="swap-card swap-card-pine" data-card-index="1">
+                <div class="swap-card-top">
+                  <span class="swap-card-tag">02 · Shared &amp; Solo</span>
+                  <svg class="swap-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v20" />
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                  </svg>
+                </div>
+                <div class="swap-card-rule" aria-hidden="true"></div>
+                <h2>Tap-to-Split Dishes</h2>
+                <p>Split Peri Peri Fries four ways while keeping Paneer Tikka Roll strictly on Aarav’s tab—no awkward math.</p>
+                <div class="swap-card-preview">
+                  <span>Peri Peri Fries · 1/4 each</span>
+                  <span>₹30.00 / friend</span>
+                </div>
+              </article>
+
+              <article class="swap-card swap-card-jade" data-card-index="2">
+                <div class="swap-card-top">
+                  <span class="swap-card-tag">03 · Even Extras</span>
+                  <svg class="swap-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="5" x2="5" y2="19" />
+                    <circle cx="6.5" cy="6.5" r="2.5" />
+                    <circle cx="17.5" cy="17.5" r="2.5" />
+                  </svg>
+                </div>
+                <div class="swap-card-rule" aria-hidden="true"></div>
+                <h2>Zero-Drift Taxes &amp; Fees</h2>
+                <p>Toggle <code>%</code> GST or flat tax plus packaging charges—evenly distributed to the exact cent.</p>
+                <div class="swap-card-preview">
+                  <span>5% GST + ₹20 Pack</span>
+                  <span>₹9.63 / person</span>
+                </div>
+              </article>
+
+              <article class="swap-card swap-card-forest" data-card-index="3">
+                <div class="swap-card-top">
+                  <span class="swap-card-tag">04 · Thermal Receipt</span>
+                  <svg class="swap-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 3h16v18l-2-1.5L16 21l-2-1.5L12 21l-2-1.5L8 21l-2-1.5L4 21V3z" />
+                    <path d="M8 8h8" />
+                    <path d="M8 12h6" />
+                  </svg>
+                </div>
+                <div class="swap-card-rule" aria-hidden="true"></div>
+                <h2>Copyable Thermal Card</h2>
+                <p>Inspect styled paper, per-friend cards, or raw monospace text—ready to paste, download, or print.</p>
+                <div class="swap-card-preview">
+                  <span>GRAND TOTAL</span>
+                  <span>₹528.50</span>
+                </div>
+              </article>
+            </div>
+            <p class="swap-hint">Hover to pause · Click any card to cycle</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-divider-gold" aria-hidden="true"></div>
+    </section>
+
+    <main id="demo-workspace" class="workspace">
       <!-- Left Column: Interactive Bill Builder -->
       <section class="builder-column no-print" aria-label="Bill Builder">
         <!-- Session Title -->
